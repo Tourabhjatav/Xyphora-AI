@@ -1,14 +1,19 @@
 import type { Metadata, Viewport } from "next"
-import { Inter, JetBrains_Mono } from "next/font/google"
+import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google"
 import "./globals.css"
 import { ThemeProvider } from "../components/theme-provider"
-import { SplashScreen } from "../components/splash-screen"
 import { ConsentBanner } from "../components/consent-banner"
 import { siteUrl } from "@/lib/site"
 
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-geist-sans",
+  display: "swap",
+})
+
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-display-sans",
   display: "swap",
 })
 
@@ -23,8 +28,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0A1628" },
+    { media: "(prefers-color-scheme: light)", color: "#FAFAF9" },
+    { media: "(prefers-color-scheme: dark)", color: "#09090B" },
   ],
 }
 
@@ -34,7 +39,7 @@ export const metadata: Metadata = {
     default: "Xyphora AI | Custom Web Development & AI Engineering",
     template: "%s | Xyphora AI",
   },
-  description: "Xyphora AI engineers ultra-fast, US-standard websites, custom full-stack web applications, SaaS dashboards, and intelligent AI chatbots designed to scale.",
+  description: "Xyphora AI builds fast business websites, full-stack web applications, SaaS portals, and custom AI assistants in Next.js and TypeScript.",
   keywords: [
     "custom website development",
     "web application development",
@@ -78,24 +83,15 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: siteUrl,
     siteName: "Xyphora AI",
-    title: "Xyphora AI | Premium Websites, Web Applications & AI Solutions",
-    description: "Ultra-fast US-standard websites, custom web applications, SaaS dashboards, and AI chatbots engineered for conversion and scalability.",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Xyphora AI - Next-Gen Web Architecture & AI Engineering",
-      },
-    ],
+    title: "Xyphora AI | Custom Web Development & AI Engineering",
+    description: "Fast business websites, full-stack web applications, SaaS portals, and custom AI assistants built in Next.js and TypeScript.",
   },
   
   // Twitter
   twitter: {
     card: "summary_large_image",
-    title: "Xyphora AI | Premium Websites, Web Applications & AI Solutions",
-    description: "Ultra-fast US-standard websites, custom web applications, SaaS dashboards, and AI chatbots engineered for conversion and scalability.",
-    images: ["/og-image.png"],
+    title: "Xyphora AI | Custom Web Development & AI Engineering",
+    description: "Fast business websites, full-stack web applications, SaaS portals, and custom AI assistants built in Next.js and TypeScript.",
   },
   
   // Category
@@ -136,14 +132,13 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.variable} ${jetbrainsMono.variable} font-sans antialiased`}>
+      <body className={`${inter.variable} ${plusJakarta.variable} ${jetbrainsMono.variable} font-sans antialiased`}>
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
           enableSystem
           disableTransitionOnChange
         >
-          <SplashScreen />
           <ConsentBanner />
           {children}
         </ThemeProvider>

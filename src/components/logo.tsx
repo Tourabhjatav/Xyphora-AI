@@ -34,11 +34,11 @@ export function Logo({ className, size = "md", animated = true }: LogoProps) {
   return (
     <motion.div
       className={cn(
-        "relative rounded-xl gradient-purple-cyan flex items-center justify-center overflow-hidden shadow-[0_0_20px_rgba(74,29,150,0.3)]",
+        "relative rounded-xl bg-primary flex items-center justify-center overflow-hidden shadow-xs",
         sizes[size],
         className
       )}
-      whileHover={animated ? { scale: 1.05, boxShadow: "0 0 30px rgba(0, 212, 255, 0.5)" } : {}}
+      whileHover={animated ? { scale: 1.04 } : {}}
       initial={animated ? { opacity: 0, scale: 0.8 } : { opacity: 1, scale: 1 }}
       animate={animated ? { 
         opacity: 1, 
@@ -79,20 +79,6 @@ export function Logo({ className, size = "md", animated = true }: LogoProps) {
         }}
       />
 
-      {/* Shimmer Effect */}
-      {animated && (
-        <motion.div
-          className="absolute inset-0 z-20 bg-gradient-to-tr from-transparent via-white/30 to-transparent"
-          initial={{ x: "-100%", skewX: -20 }}
-          animate={{ x: "200%" }}
-          transition={{
-            duration: 2,
-            repeat: Infinity,
-            repeatDelay: 3,
-            ease: "easeInOut",
-          }}
-        />
-      )}
     </motion.div>
   )
 }

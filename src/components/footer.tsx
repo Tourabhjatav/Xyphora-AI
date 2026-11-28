@@ -8,7 +8,8 @@ import { contactEmail } from "@/lib/site"
 const quickLinks = [
   { name: "Services", href: "/#services" },
   { name: "Process", href: "/#process" },
-  { name: "Tech Stack", href: "/#tech-stack" },
+  { name: "Industries", href: "/#industries" },
+  { name: "Tech Stack", href: "/#tech" },
   { name: "About", href: "/#about" },
   { name: "Contact", href: "/#contact" },
   { name: "Privacy Policy", href: "/privacy" },
@@ -24,25 +25,32 @@ const servicesList = [
 
 export function Footer() {
   return (
-    <footer className="py-16 border-t border-border bg-card/40">
+    <footer className="section-deferred py-16 border-t border-border bg-card/50">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
           <div className="md:col-span-2">
-            <div className="flex items-center gap-3 mb-4">
-              <Logo size="md" />
-              <span className="text-xl font-bold gradient-text tracking-tight">Xyphora AI</span>
+            <div className="flex items-center gap-2.5 mb-4">
+              <Logo size="sm" />
+              <span className="font-display text-lg font-bold tracking-tight text-foreground">
+                Xyphora AI
+              </span>
             </div>
-            <p className="text-muted-foreground mb-5 max-w-md text-sm sm:text-base leading-relaxed">
-              We engineer ultra-fast, visually stunning US-standard websites, custom full-stack web applications, and tailored AI systems designed to convert visitors and scale your business.
+            <p className="text-muted-foreground mb-5 max-w-md text-sm leading-relaxed">
+              We engineer ultra-fast websites, custom full-stack web applications, and tailored AI systems designed for clarity, performance, and scale.
             </p>
-            <a href={`mailto:${contactEmail}`} className="inline-flex items-center gap-2.5 text-sm font-medium text-muted-foreground transition-colors hover:text-primary">
+            <a
+              href={`mailto:${contactEmail}`}
+              className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
+            >
               <Mail className="h-4 w-4 text-primary" />
               <span>{contactEmail}</span>
             </a>
           </div>
 
           <div>
-            <h3 className="font-bold text-sm uppercase tracking-wider text-foreground mb-4">Quick Links</h3>
+            <h3 className="font-display font-bold text-xs uppercase tracking-wider text-foreground mb-4">
+              Navigation
+            </h3>
             <ul className="space-y-2.5">
               {quickLinks.map((link) => (
                 <li key={link.name}>
@@ -58,12 +66,14 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="font-bold text-sm uppercase tracking-wider text-foreground mb-4">Services</h3>
+            <h3 className="font-display font-bold text-xs uppercase tracking-wider text-foreground mb-4">
+              Capabilities
+            </h3>
             <ul className="space-y-2.5">
               {servicesList.map((service) => (
                 <li key={service.name}>
-                  <Link 
-                    href={service.href} 
+                  <Link
+                    href={service.href}
                     className="text-sm text-muted-foreground hover:text-primary transition-colors"
                   >
                     {service.name}
@@ -74,9 +84,9 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="pt-8 border-t border-border/60 text-center text-muted-foreground text-xs sm:text-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="pt-8 border-t border-border text-muted-foreground text-xs sm:text-sm flex flex-col sm:flex-row items-center justify-between gap-4">
           <p>&copy; {new Date().getFullYear()} Xyphora AI. All rights reserved.</p>
-          <p className="font-medium gradient-text">Next-Gen Web Architecture &amp; AI Engineering</p>
+          <p className="font-mono text-xs text-muted-foreground">Web Engineering &amp; Applied AI</p>
         </div>
       </div>
     </footer>

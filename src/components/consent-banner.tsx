@@ -65,7 +65,7 @@ export function ConsentBanner() {
               <button
                 type="button"
                 onClick={handleAccept}
-                className="px-3.5 py-1.5 rounded-lg gradient-animated text-white font-medium text-xs hover:opacity-90 shadow-sm transition-opacity"
+                className="px-3.5 py-1.5 rounded-lg bg-primary text-primary-foreground font-medium text-xs hover:bg-primary/90 shadow-xs transition-colors"
               >
                 Accept &amp; Close
               </button>

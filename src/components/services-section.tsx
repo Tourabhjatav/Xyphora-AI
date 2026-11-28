@@ -1,126 +1,192 @@
 "use client"
 
 import Link from "next/link"
-import { motion } from "framer-motion"
-import { Globe, Smartphone, Brain, Code2, ArrowRight, CheckCircle2, ShoppingBag, Workflow } from "lucide-react"
+import { m } from "framer-motion"
+import { Globe, Smartphone, Brain, Code2, ArrowUpRight, Check, ShoppingBag, Workflow } from "lucide-react"
 import { cardReveal, fadeUp, sectionHeader, staggerContainer, viewportOnce } from "@/lib/animations"
 
-const services = [
+const flagshipServices = [
   {
     icon: Globe,
     title: "High-Performance Business Websites",
-    description: "Tailored Next.js corporate websites and landing pages built with pixel-perfect UI, clear copywriting, top-tier SEO, and sub-second load times.",
-    features: ["Custom UI/UX Design", "Conversion-Engineered Layouts", "Schema.org & Technical SEO", "Sub-Second Global Edge Delivery"],
-    outcome: "Built to impress & convert",
-    tag: "Next.js 16 + Tailwind",
+    description:
+      "Tailored Next.js corporate websites and product landing pages built with custom UI systems, clear copywriting, technical SEO, and sub-second load times.",
+    features: ["Custom UI/UX Design", "Conversion-Focused Hierarchy", "Schema.org & Technical SEO", "Global Edge Delivery"],
+    tag: "Next.js 16 + Tailwind v4",
   },
   {
     icon: Code2,
     title: "Full-Stack Web Apps & SaaS",
-    description: "Interactive customer portals, scalable SaaS platforms, and enterprise dashboards with real-time sync, auth, and rock-solid architecture.",
-    features: ["Complex Dashboards & Portals", "Role-Based Authentication", "PostgreSQL / MongoDB / Redis", "High-Speed API Endpoints"],
-    outcome: "Scalable product UI",
+    description:
+      "Interactive customer portals, scalable SaaS platforms, and internal dashboards with real-time sync, role-based auth, and maintainable TypeScript architecture.",
+    features: ["Dashboards & Client Portals", "Role-Based Authentication", "PostgreSQL / MongoDB / Redis", "Low-Latency API Contracts"],
     tag: "React 19 + TypeScript",
   },
+]
+
+const specializedServices = [
   {
     icon: Smartphone,
     title: "Mobile App Development",
-    description: "Responsive, native-feeling mobile applications and customer portals engineered for fluid gestures, offline support, and high retention.",
-    features: ["iOS & Android Experiences", "Cross-Platform Performance", "Smooth Micro-Interactions", "Push & Device Integration"],
-    outcome: "Apps users love",
-    tag: "Mobile-First UX",
+    description: "Responsive mobile applications and customer portals engineered for fluid gestures, offline support, and retention.",
+    features: ["iOS & Android", "Offline Sync", "Native-Feel UX"],
+    tag: "Mobile-First",
   },
   {
     icon: Brain,
-    title: "AI Chatbots & Smart Copilots",
-    description: "Context-aware AI chatbots and knowledge-base copilots that answer client questions, qualify prospects, and automate support 24/7.",
-    features: ["RAG Knowledge Retrieval", "Lead Qualification Logic", "OpenAI & Claude LLM Connectors", "Custom Conversational UI"],
-    outcome: "Automated customer support",
+    title: "AI Chatbots & Copilots",
+    description: "Context-aware AI assistants and RAG knowledge bases that answer questions, qualify leads, and automate support 24/7.",
+    features: ["RAG Retrieval", "Lead Qualification", "OpenAI & Claude"],
     tag: "AI & Vector Search",
   },
   {
     icon: Workflow,
     title: "Workflow & API Automation",
-    description: "Eliminate repetitive manual tasks by integrating CRM systems, payment gateways, notification webhooks, and automated document pipelines.",
-    features: ["Custom API Integrations", "CRM & Webhook Pipelines", "Automated Client Notifications", "Document Generation & Sync"],
-    outcome: "Hours saved daily",
-    tag: "Automated Workflows",
+    description: "Connect CRM systems, payment gateways, notification webhooks, and automated document pipelines to eliminate manual work.",
+    features: ["CRM Pipelines", "Webhook Orchestration", "Doc Sync"],
+    tag: "Automation",
   },
   {
     icon: ShoppingBag,
-    title: "E-Commerce & Digital Storefronts",
-    description: "Modern, high-converting digital storefronts and checkout workflows designed for smooth purchasing, rapid search, and seamless inventory sync.",
-    features: ["Stripe / LemonSqueezy Checkout", "Instant Product Filtering", "Customer Account Portals", "Lightning-Fast Cart UX"],
-    outcome: "Maximized checkout conversion",
-    tag: "Modern Commerce",
+    title: "E-Commerce Storefronts",
+    description: "Fast headless storefronts and checkout workflows designed for instant product filtering and frictionless purchasing.",
+    features: ["Stripe Checkout", "Instant Search", "Account Portals"],
+    tag: "Headless Commerce",
   },
 ]
 
 export function ServicesSection() {
   return (
-    <section id="services" className="py-24 lg:py-32 bg-muted/30 relative">
+    <section id="services" aria-labelledby="services-heading" className="section-deferred py-24 lg:py-28 bg-background">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <motion.div initial="hidden" whileInView="visible" viewport={viewportOnce} variants={sectionHeader} className="text-center mb-16">
-          <motion.span variants={fadeUp} className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-xs sm:text-sm font-semibold mb-4 border border-primary/20">
-            What We Build
-          </motion.span>
-          <motion.h2 variants={fadeUp} className="text-3xl sm:text-4xl lg:text-5xl font-extrabold mb-4 tracking-tight">
-            Websites, Web Apps & <span className="gradient-text">AI Solutions</span>
-          </motion.h2>
-          <motion.p variants={fadeUp} className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-            We engineer high-performance web products that combine world-class visual aesthetics with robust full-stack architecture and intelligent AI capabilities.
-          </motion.p>
-        </motion.div>
-
-        <motion.div initial="hidden" whileInView="visible" viewport={viewportOnce} variants={staggerContainer} className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-          {services.map((service) => (
-            <motion.article
-              key={service.title}
-              variants={cardReveal}
-              whileHover={{ y: -8, scale: 1.015 }}
-              className="interactive-card animated-border group flex h-full flex-col rounded-2xl bg-card border border-border p-7 hover:border-primary/50 shadow-sm hover:shadow-xl transition-all"
-            >
-              <div className="mb-5 flex items-start justify-between gap-4">
-                <div className="w-13 h-13 rounded-xl gradient-animated flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform shadow-md p-3">
-                  <service.icon className="w-6 h-6 text-white" />
-                </div>
-                <div className="flex flex-col items-end gap-1">
-                  <span className="rounded-md bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary">{service.outcome}</span>
-                  <span className="text-[11px] font-mono text-muted-foreground">{service.tag}</span>
-                </div>
-              </div>
-
-              <h3 className="text-xl font-bold mb-3 text-foreground group-hover:text-primary transition-colors">{service.title}</h3>
-              <p className="text-muted-foreground mb-6 text-sm leading-relaxed">{service.description}</p>
-
-              <div className="mt-auto grid grid-cols-1 gap-2.5 pt-4 border-t border-border/60">
-                {service.features.map((feature) => (
-                  <span key={feature} className="flex items-center gap-2 text-xs sm:text-sm font-medium text-muted-foreground">
-                    <CheckCircle2 className="h-4 w-4 text-primary shrink-0" />
-                    <span>{feature}</span>
-                  </span>
-                ))}
-              </div>
-            </motion.article>
-          ))}
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
+        <m.div
+          initial="hidden"
+          whileInView="visible"
           viewport={viewportOnce}
-          transition={{ delay: 0.25, duration: 0.5 }}
-          className="animated-border mt-14 flex flex-col items-center justify-between gap-6 rounded-2xl border border-primary/30 bg-card/80 p-8 text-center shadow-lg md:flex-row md:text-left backdrop-blur-sm"
+          variants={sectionHeader}
+          className="max-w-2xl mb-14"
         >
-          <div>
-            <h3 className="text-xl font-bold text-foreground">Have a unique web or software project in mind?</h3>
-            <p className="text-muted-foreground text-sm sm:text-base mt-1">Book a free technical discovery consultation. We will evaluate your requirements and provide a clear architectural roadmap.</p>
+          <m.p variants={fadeUp} className="font-mono text-xs font-semibold uppercase tracking-wider text-primary mb-3">
+            Capabilities
+          </m.p>
+          <m.h2 id="services-heading" variants={fadeUp} className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-[-0.025em] text-foreground">
+            Websites, web apps, and applied AI.
+          </m.h2>
+          <m.p variants={fadeUp} className="mt-4 text-muted-foreground text-base sm:text-lg leading-relaxed">
+            Every engagement combines disciplined visual design with full-stack engineering and practical AI automation.
+          </m.p>
+        </m.div>
+
+        {/* Flagship 2-column row */}
+        <m.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
+          variants={staggerContainer}
+          className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6"
+        >
+          {flagshipServices.map((service) => {
+            const Icon = service.icon
+            return (
+              <m.article
+                key={service.title}
+                variants={cardReveal}
+                className="studio-card flex flex-col justify-between rounded-2xl border border-border bg-card p-7 sm:p-8"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-4 mb-6">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <span className="font-mono text-xs text-muted-foreground rounded-md border border-border bg-muted/40 px-2.5 py-1">
+                      {service.tag}
+                    </span>
+                  </div>
+                  <h3 className="font-display text-xl sm:text-2xl font-bold text-foreground tracking-tight">
+                    {service.title}
+                  </h3>
+                  <p className="mt-3 text-sm sm:text-base text-muted-foreground leading-relaxed">
+                    {service.description}
+                  </p>
+                </div>
+
+                <ul className="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-5 border-t border-border">
+                  {service.features.map((feature) => (
+                    <li key={feature} className="flex items-center gap-2 text-xs sm:text-sm text-muted-foreground">
+                      <Check className="h-4 w-4 text-primary shrink-0" />
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+              </m.article>
+            )
+          })}
+        </m.div>
+
+        {/* Specialized 4-column row */}
+        <m.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
+          variants={staggerContainer}
+          className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6"
+        >
+          {specializedServices.map((service) => {
+            const Icon = service.icon
+            return (
+              <m.article
+                key={service.title}
+                variants={cardReveal}
+                className="studio-card flex flex-col justify-between rounded-2xl border border-border bg-card p-6"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-3 mb-5">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-muted text-foreground">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <span className="font-mono text-[11px] text-muted-foreground">{service.tag}</span>
+                  </div>
+                  <h3 className="font-display text-lg font-bold text-foreground tracking-tight">
+                    {service.title}
+                  </h3>
+                  <p className="mt-2.5 text-sm text-muted-foreground leading-relaxed">
+                    {service.description}
+                  </p>
+                </div>
+
+                <div className="mt-6 flex flex-wrap gap-1.5 pt-4 border-t border-border">
+                  {service.features.map((feature) => (
+                    <span
+                      key={feature}
+                      className="rounded-md bg-muted/70 px-2 py-1 text-[11px] font-medium text-muted-foreground"
+                    >
+                      {feature}
+                    </span>
+                  ))}
+                </div>
+              </m.article>
+            )
+          })}
+        </m.div>
+
+        {/* Clean Consultation Strip */}
+        <div className="mt-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 rounded-2xl border border-border bg-card p-6 sm:p-8">
+          <div className="max-w-xl">
+            <h3 className="font-display text-lg sm:text-xl font-bold text-foreground">
+              Have a specific architecture or product scope in mind?
+            </h3>
+            <p className="mt-1.5 text-sm text-muted-foreground">
+              Book a free technical discovery call. We will review your requirements and map out a clear build plan.
+            </p>
           </div>
-          <Link href="/#contact" className="shine-button inline-flex h-12 shrink-0 items-center justify-center rounded-xl gradient-animated px-8 font-semibold text-white shadow-[0_14px_35px_rgba(74,29,150,0.28)] transition-opacity hover:opacity-95">
-            Discuss Your Specs
-            <ArrowRight className="ml-2 h-4 w-4" />
+          <Link
+            href="/#contact"
+            className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors"
+          >
+            Discuss your specs
+            <ArrowUpRight className="h-4 w-4" />
           </Link>
-        </motion.div>
+        </div>
       </div>
     </section>
   )

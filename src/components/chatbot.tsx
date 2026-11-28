@@ -226,18 +226,17 @@ export function ChatBot() {
           type="button"
           aria-label={isOpen ? "Close engineering chat assistant" : "Open engineering chat assistant"}
           onClick={() => setIsOpen(!isOpen)}
-          className={`w-14 h-14 rounded-2xl shadow-2xl transition-all flex items-center justify-center ${
+          className={`w-14 h-14 rounded-2xl shadow-lg transition-all flex items-center justify-center ${
             isOpen 
               ? "bg-card border border-border text-foreground hover:bg-muted" 
-              : "gradient-animated text-white hover:opacity-95 hover:scale-105 shadow-[0_10px_30px_rgba(74,29,150,0.4)]"
+              : "bg-primary text-primary-foreground hover:bg-primary/90 hover:scale-105"
           }`}
         >
           {isOpen ? <X className="w-6 h-6" /> : <MessageCircle className="w-6 h-6" />}
         </button>
         {!isOpen && (
-          <span className="absolute -top-1 -right-1 flex h-4 w-4">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-4 w-4 bg-cyan-500 border-2 border-background" />
+          <span className="absolute -top-0.5 -right-0.5 flex h-3.5 w-3.5">
+            <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-500 border-2 border-background" />
           </span>
         )}
       </motion.div>
@@ -245,23 +244,22 @@ export function ChatBot() {
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: 20, scale: 0.95 }}
+            initial={{ opacity: 0, y: 16, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            transition={{ duration: 0.25, ease: "easeOut" }}
-            style={{ willChange: "transform, opacity" }}
-            className="fixed bottom-24 right-4 z-50 w-[420px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-border bg-card shadow-2xl sm:right-6 backdrop-blur-xl"
+            exit={{ opacity: 0, y: 16, scale: 0.97 }}
+            transition={{ duration: 0.2, ease: "easeOut" }}
+            className="fixed bottom-24 right-4 z-50 w-[420px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-border bg-card shadow-2xl sm:right-6"
           >
             {/* Header */}
-            <div className="gradient-purple-cyan p-4 flex items-center justify-between">
+            <div className="bg-primary text-primary-foreground p-4 flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center backdrop-blur-sm shadow-inner">
-                  <Bot className="w-5 h-5 text-white" />
+                <div className="w-9 h-9 rounded-xl bg-primary-foreground/15 flex items-center justify-center">
+                  <Bot className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-white text-base">Xyphora Engineering AI</h3>
-                  <p className="text-xs text-white/80 flex items-center gap-1.5 font-medium">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                  <h3 className="font-display font-bold text-base">Xyphora Engineering AI</h3>
+                  <p className="text-xs opacity-85 flex items-center gap-1.5 font-medium">
+                    <span className="w-2 h-2 rounded-full bg-emerald-400" />
                     Web Architecture &amp; App Copilot
                   </p>
                 </div>
@@ -270,7 +268,7 @@ export function ChatBot() {
                 type="button"
                 aria-label="Close modal"
                 onClick={() => setIsOpen(false)}
-                className="text-white/80 hover:text-white p-1 rounded-lg hover:bg-white/10 transition-colors"
+                className="opacity-80 hover:opacity-100 p-1 rounded-lg hover:bg-primary-foreground/10 transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -287,14 +285,14 @@ export function ChatBot() {
                       className={`flex gap-2.5 ${message.role === "user" ? "justify-end" : "justify-start"}`}
                     >
                       {message.role === "bot" && (
-                        <div className="w-7 h-7 rounded-lg gradient-purple-cyan flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
-                          <Sparkles className="w-3.5 h-3.5 text-white" />
+                        <div className="w-7 h-7 rounded-lg bg-primary text-primary-foreground flex items-center justify-center shrink-0 mt-0.5">
+                          <Sparkles className="w-3.5 h-3.5" />
                         </div>
                       )}
                       <div className={`max-w-[85%] p-3.5 rounded-2xl text-xs sm:text-sm ${
                         message.role === "user" 
-                          ? "gradient-animated text-white rounded-br-none shadow-sm" 
-                          : "bg-muted/80 text-foreground border border-border/50 rounded-bl-none leading-relaxed"
+                          ? "bg-primary text-primary-foreground rounded-br-none shadow-xs" 
+                          : "bg-muted text-foreground border border-border/60 rounded-bl-none leading-relaxed"
                       }`}>
                         <p className="whitespace-pre-line">{message.content}</p>
                       </div>
@@ -308,8 +306,8 @@ export function ChatBot() {
 
                   {isTyping && (
                     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex gap-2 items-center">
-                      <div className="w-7 h-7 rounded-lg gradient-purple-cyan flex items-center justify-center shrink-0">
-                        <Sparkles className="w-3.5 h-3.5 text-white" />
+                      <div className="w-7 h-7 rounded-lg bg-primary text-primary-foreground flex items-center justify-center shrink-0">
+                        <Sparkles className="w-3.5 h-3.5" />
                       </div>
                       <div className="bg-muted p-2.5 rounded-xl border border-border/40">
                         <div className="flex gap-1.5 items-center">
@@ -341,7 +339,7 @@ export function ChatBot() {
                 <div className="p-3.5 border-t border-border bg-card">
                   <Button
                     onClick={() => setStep("form")}
-                    className="shine-button w-full gradient-animated text-white font-semibold hover:opacity-95 mb-2.5 h-10 rounded-xl shadow-md"
+                    className="w-full font-semibold mb-2.5 h-10 rounded-xl"
                   >
                     Request Project Quote
                   </Button>
@@ -352,7 +350,7 @@ export function ChatBot() {
                       placeholder="Ask about tech stacks, features, pricing..."
                       className="flex-1 h-10 text-xs sm:text-sm rounded-xl"
                     />
-                    <Button type="submit" size="icon" className="h-10 w-10 gradient-purple-cyan text-white hover:opacity-90 shrink-0 rounded-xl" aria-label="Send message">
+                    <Button type="submit" size="icon" className="h-10 w-10 shrink-0 rounded-xl" aria-label="Send message">
                       <Send className="w-4 h-4" />
                     </Button>
                   </form>
@@ -440,7 +438,7 @@ export function ChatBot() {
                     <Button variant="outline" onClick={() => setStep("chat")} className="flex-1 h-10 rounded-xl text-xs font-semibold" disabled={isSubmitting}>
                       Back to Chat
                     </Button>
-                    <Button onClick={handleFormSubmit} className="shine-button flex-1 gradient-animated text-white font-semibold hover:opacity-90 h-10 rounded-xl text-xs" disabled={isSubmitting || !hasConsented}>
+                    <Button onClick={handleFormSubmit} className="flex-1 font-semibold h-10 rounded-xl text-xs" disabled={isSubmitting || !hasConsented}>
                       {isSubmitting ? (
                         <>
                           <Loader2 className="mr-1.5 w-3.5 h-3.5 animate-spin" />

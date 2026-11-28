@@ -1,0 +1,22 @@
+# Xyphora AI
+
+> Web Engineering & Applied AI Studio building custom business websites, full-stack SaaS web applications, and domain-grounded AI assistants.
+
+## Core Services
+- High-Performance Business Websites: Custom Next.js 16 and Tailwind CSS corporate sites and product landing pages engineered for 99+ Lighthouse performance and technical SEO.
+- Full-Stack Web Apps & SaaS: Interactive customer portals, internal operations dashboards, and SaaS platforms with PostgreSQL, Redis, and role-based access control.
+- Mobile App Development: Responsive mobile applications and customer portals with offline sync.
+- AI Chatbots & Copilots: Retrieval-Augmented Generation (RAG) assistants connected to company documentation using OpenAI GPT-4o, Claude, Pinecone, and Qdrant.
+- Workflow & API Automation: CRM pipelines, Stripe checkout, and webhook orchestration.
+- E-Commerce Storefronts: Headless storefronts with fast product filtering and Stripe checkout.
+
+## Technology Stack
+- Frontend: Next.js 16, React 19, TypeScript 5, Tailwind CSS v4, Framer Motion, Radix UI
+- Backend & Data: Node.js, Bun, PostgreSQL, Prisma, Redis, Upstash, REST, GraphQL
+- AI & Search: OpenAI GPT-4o, Claude Sonnet, LangChain, LlamaIndex, Pinecone, Qdrant, Ollama
+- Infrastructure: Vercel Edge Network, AWS, Docker, GitHub Actions
+
+## Contact & Links
+- Website: https://xyphora-ai.vercel.app
+- Email: xyphora.ai@gmail.com
+- Privacy Policy: https://xyphora-ai.vercel.app/privacy

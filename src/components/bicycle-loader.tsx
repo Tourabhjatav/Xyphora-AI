@@ -26,12 +26,12 @@ export function BicycleLoader({ message = "Loading experience..." }: BicycleLoad
             />
           </div>
 
-          <div className="bicycle-loader-road !bg-[linear-gradient(90deg,transparent,#00D4FF_14%,#4A1D96_86%,transparent)]" aria-hidden="true" />
+          <div className="bicycle-loader-road" aria-hidden="true" />
         </div>
 
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-3 text-center text-xs font-semibold tracking-[0.16em] text-primary dark:text-cyan-400 uppercase sm:text-sm sm:tracking-[0.22em]">
-          <span className="gradient-text">{message}</span>
-          <span className="bicycle-loader-dots text-primary dark:text-cyan-400" aria-hidden="true">
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3 text-center text-xs font-semibold tracking-[0.16em] text-primary uppercase sm:text-sm sm:tracking-[0.22em]">
+          <span>{message}</span>
+          <span className="bicycle-loader-dots text-primary" aria-hidden="true">
             <span />
             <span />
             <span />

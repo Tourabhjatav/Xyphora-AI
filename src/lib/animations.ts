@@ -2,15 +2,15 @@ import type { Variants } from "framer-motion"
 
 export const viewportOnce = {
   once: true,
-  amount: 0.18,
+  amount: 0.15,
 }
 
 export const sectionHeader: Variants = {
   hidden: {},
   visible: {
     transition: {
-      staggerChildren: 0.08,
-      delayChildren: 0.03,
+      staggerChildren: 0.06,
+      delayChildren: 0.02,
     },
   },
 }
@@ -18,13 +18,13 @@ export const sectionHeader: Variants = {
 export const fadeUp: Variants = {
   hidden: {
     opacity: 0,
-    y: 22,
+    y: 16,
   },
   visible: {
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.48,
+      duration: 0.4,
       ease: [0.22, 1, 0.36, 1],
     },
   },
@@ -33,13 +33,13 @@ export const fadeUp: Variants = {
 export const fadeInLeft: Variants = {
   hidden: {
     opacity: 0,
-    x: -26,
+    x: -18,
   },
   visible: {
     opacity: 1,
     x: 0,
     transition: {
-      duration: 0.52,
+      duration: 0.42,
       ease: [0.22, 1, 0.36, 1],
     },
   },
@@ -48,13 +48,13 @@ export const fadeInLeft: Variants = {
 export const fadeInRight: Variants = {
   hidden: {
     opacity: 0,
-    x: 26,
+    x: 18,
   },
   visible: {
     opacity: 1,
     x: 0,
     transition: {
-      duration: 0.52,
+      duration: 0.42,
       ease: [0.22, 1, 0.36, 1],
     },
   },
@@ -63,15 +63,13 @@ export const fadeInRight: Variants = {
 export const cardReveal: Variants = {
   hidden: {
     opacity: 0,
-    y: 24,
-    scale: 0.98,
+    y: 16,
   },
   visible: {
     opacity: 1,
     y: 0,
-    scale: 1,
     transition: {
-      duration: 0.42,
+      duration: 0.35,
       ease: [0.22, 1, 0.36, 1],
     },
   },
@@ -81,8 +79,8 @@ export const staggerContainer: Variants = {
   hidden: {},
   visible: {
     transition: {
-      staggerChildren: 0.045,
-      delayChildren: 0.04,
+      staggerChildren: 0.04,
+      delayChildren: 0.02,
     },
   },
 }

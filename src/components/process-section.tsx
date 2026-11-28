@@ -1,162 +1,124 @@
 "use client"
 
-import { motion } from "framer-motion"
-import { Compass, Palette, Code2, ShieldCheck, Rocket, CheckCircle2 } from "lucide-react"
-import { cardReveal, fadeUp, sectionHeader, viewportOnce } from "@/lib/animations"
+import { m } from "framer-motion"
+import { Compass, Palette, Code2, ShieldCheck, Rocket, Check } from "lucide-react"
+import { cardReveal, fadeUp, sectionHeader, staggerContainer, viewportOnce } from "@/lib/animations"
 
 const steps = [
   {
     icon: Compass,
     step: "01",
     title: "Discovery & Architecture",
-    description: "We analyze your project goals, technical requirements, user journeys, and data schemas to engineer the optimal web architecture before writing a line of code.",
+    description:
+      "We define project goals, user journeys, data schemas, and system boundaries before writing a single line of code.",
     duration: "Week 1",
-    deliverables: ["Technical Blueprint", "Component Hierarchy", "Timeline & Milestones"],
+    deliverables: ["Technical Blueprint", "Data Schema", "Milestone Plan"],
   },
   {
     icon: Palette,
     step: "02",
     title: "UI/UX & Design System",
-    description: "We craft a bespoke, modern US-standard design system complete with interactive prototypes, dark/light theme tokens, and conversion-oriented visual layouts.",
-    duration: "Week 1-2",
-    deliverables: ["Interactive Prototypes", "Design System Tokens", "Client Review & Signoff"],
+    description:
+      "We design a cohesive visual system with typography tokens, light/dark themes, and interactive component states.",
+    duration: "Week 1 to 2",
+    deliverables: ["Design Tokens", "Interactive Prototype", "Signoff"],
   },
   {
     icon: Code2,
     step: "03",
     title: "Full-Stack Sprint Build",
-    description: "Our engineers build in agile milestones using Next.js, React 19, TypeScript, and Tailwind CSS. You receive staging preview links to test progress live.",
-    duration: "Week 2-5",
-    deliverables: ["Live Staging Previews", "Clean Modular Code", "Database & API Integrations"],
+    description:
+      "We build in weekly milestones using Next.js, React 19, and TypeScript with live staging links for continuous review.",
+    duration: "Week 2 to 5",
+    deliverables: ["Staging Previews", "Modular Code", "API Integrations"],
   },
   {
     icon: ShieldCheck,
     step: "04",
     title: "QA & Performance Audit",
-    description: "We run thorough test suites, cross-device responsiveness checks, accessibility audits, and Core Web Vitals optimizations to guarantee 99+ Lighthouse speed.",
-    duration: "Week 5-6",
-    deliverables: ["Lighthouse 99+ Audit", "Security & Rate-Limit Check", "Cross-Browser Verification"],
+    description:
+      "Cross-browser testing, WCAG accessibility checks, rate-limiting verification, and Core Web Vitals optimization.",
+    duration: "Week 5 to 6",
+    deliverables: ["Lighthouse 99+ Audit", "Security Review", "Responsive QA"],
   },
   {
     icon: Rocket,
     step: "05",
     title: "Deployment & Scaling",
-    description: "We deploy your web product to global edge networks (Vercel / AWS) with custom domain DNS setup, SSL, automated CI/CD pipelines, and post-launch maintenance.",
+    description:
+      "Global edge deployment with custom DNS, SSL, CI/CD automation, and ongoing post-launch engineering support.",
     duration: "Ongoing",
-    deliverables: ["Global Edge Deployment", "Automated CI/CD Pipeline", "Post-Launch Warranty & Support"],
+    deliverables: ["Edge Deployment", "CI/CD Pipeline", "Warranty Support"],
   },
 ]
 
 export function ProcessSection() {
   return (
-    <section id="process" className="py-24 lg:py-32 bg-background relative">
+    <section id="process" aria-labelledby="process-heading" className="section-deferred py-24 lg:py-28 border-t border-border bg-card/35">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <motion.div 
-          initial="hidden" 
-          whileInView="visible" 
+        <m.div
+          initial="hidden"
+          whileInView="visible"
           viewport={viewportOnce}
           variants={sectionHeader}
-          className="text-center mb-16"
+          className="max-w-2xl mb-14"
         >
-          <motion.span 
-            variants={fadeUp}
-            className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-xs sm:text-sm font-semibold mb-4 border border-primary/20"
-          >
+          <m.p variants={fadeUp} className="font-mono text-xs font-semibold uppercase tracking-wider text-primary mb-3">
             Engineering Lifecycle
-          </motion.span>
-          <motion.h2 
-            variants={fadeUp}
-            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold mb-4 tracking-tight"
-          >
-            How We Build <span className="gradient-text">Exceptional Web Products</span>
-          </motion.h2>
-          <motion.p 
-            variants={fadeUp}
-            className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto leading-relaxed"
-          >
-            A transparent, milestone-driven development process designed to deliver high-quality software on time and within scope.
-          </motion.p>
-        </motion.div>
+          </m.p>
+          <m.h2 id="process-heading" variants={fadeUp} className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-[-0.025em] text-foreground">
+            From technical blueprint to global edge launch.
+          </m.h2>
+          <m.p variants={fadeUp} className="mt-4 text-muted-foreground text-base sm:text-lg leading-relaxed">
+            A transparent, milestone-driven build process with live staging previews at every stage.
+          </m.p>
+        </m.div>
 
-        <div className="relative">
-          <div className="hidden lg:block absolute left-1/2 top-0 bottom-0 w-0.5 -translate-x-1/2 overflow-hidden rounded-full bg-primary/10">
-            <motion.div
-              initial={{ scaleY: 0 }}
-              whileInView={{ scaleY: 1 }}
-              viewport={viewportOnce}
-              transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-              className="h-full origin-top rounded-full bg-gradient-to-b from-primary via-cyan-400 to-primary/10"
-            />
-          </div>
-
-          <div className="space-y-12 lg:space-y-0">
-            {steps.map((item, index) => (
-              <motion.div
+        <m.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
+          variants={staggerContainer}
+          className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-5"
+        >
+          {steps.map((item) => {
+            const Icon = item.icon
+            return (
+              <m.article
                 key={item.step}
-                initial="hidden"
-                whileInView="visible"
                 variants={cardReveal}
-                viewport={viewportOnce}
-                transition={{ delay: index * 0.1, duration: 0.6 }}
-                className={`relative flex flex-col lg:flex-row items-center gap-8 ${
-                  index % 2 === 0 ? "lg:flex-row" : "lg:flex-row-reverse"
-                }`}
+                className="studio-card flex flex-col justify-between rounded-2xl border border-border bg-card p-6"
               >
-                <div className="hidden lg:flex absolute left-1/2 -translate-x-1/2 w-16 h-16 rounded-full gradient-animated items-center justify-center z-10 shadow-lg shadow-primary/20 animate-soft-bounce">
-                  <span className="text-white font-bold text-lg">{item.step}</span>
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-5">
+                    <span className="font-mono text-sm font-bold text-primary">{item.step}</span>
+                    <span className="font-mono text-[11px] text-muted-foreground rounded-md bg-muted px-2 py-0.5">
+                      {item.duration}
+                    </span>
+                  </div>
+                  <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                    <Icon className="h-4 w-4" />
+                  </div>
+                  <h3 className="font-display text-base font-bold text-foreground tracking-tight">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                    {item.description}
+                  </p>
                 </div>
 
-                <div className={`w-full lg:w-[calc(50%-4rem)] ${index % 2 === 0 ? "lg:pr-8" : "lg:pl-8"}`}>
-                  <motion.div 
-                    whileHover={{ y: -6, scale: 1.015 }}
-                    className="interactive-card animated-border p-7 rounded-2xl bg-card border border-border hover:border-primary/50 shadow-sm transition-all group"
-                  >
-                    <div className="lg:hidden flex items-center gap-3 mb-4">
-                      <div className="w-12 h-12 rounded-full gradient-animated flex items-center justify-center">
-                        <span className="text-white font-bold">{item.step}</span>
-                      </div>
-                      <span className="text-xs font-semibold text-primary bg-primary/10 px-3 py-1 rounded-full border border-primary/20">
-                        {item.duration}
-                      </span>
-                    </div>
-
-                    <div className="flex items-start gap-4">
-                      <div className="hidden lg:flex w-12 h-12 rounded-xl bg-muted group-hover:bg-primary/10 items-center justify-center transition-colors shrink-0">
-                        <item.icon className="w-6 h-6 text-primary" />
-                      </div>
-                      <div className="flex-1">
-                        <div className="flex items-center justify-between gap-3 mb-2">
-                          <h3 className="text-xl font-bold group-hover:text-primary transition-colors text-foreground">
-                            {item.title}
-                          </h3>
-                          <span className="hidden lg:inline-block text-xs font-semibold text-primary bg-primary/10 px-2.5 py-1 rounded-full border border-primary/20">
-                            {item.duration}
-                          </span>
-                        </div>
-                        <p className="text-muted-foreground text-sm mb-5 leading-relaxed">
-                          {item.description}
-                        </p>
-                        <div className="flex flex-wrap gap-2 pt-2 border-t border-border/50">
-                          {item.deliverables.map((deliverable) => (
-                            <span 
-                              key={deliverable} 
-                              className="text-xs px-2.5 py-1 rounded-md bg-muted text-muted-foreground font-medium flex items-center gap-1.5"
-                            >
-                              <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0" />
-                              {deliverable}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-                  </motion.div>
-                </div>
-
-                <div className="hidden lg:block w-[calc(50%-4rem)]" />
-              </motion.div>
-            ))}
-          </div>
-        </div>
+                <ul className="mt-5 space-y-1.5 pt-4 border-t border-border">
+                  {item.deliverables.map((deliverable) => (
+                    <li key={deliverable} className="flex items-center gap-2 text-xs text-muted-foreground">
+                      <Check className="h-3.5 w-3.5 text-primary shrink-0" />
+                      <span>{deliverable}</span>
+                    </li>
+                  ))}
+                </ul>
+              </m.article>
+            )
+          })}
+        </m.div>
       </div>
     </section>
   )

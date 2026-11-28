@@ -1,96 +1,98 @@
 "use client"
 
-import { motion } from "framer-motion"
-import { Zap, Code2, Cpu, ShieldCheck, CheckCircle2 } from "lucide-react"
+import { m } from "framer-motion"
+import { Zap, Code2, Cpu, ShieldCheck, Check } from "lucide-react"
 import { cardReveal, fadeUp, sectionHeader, staggerContainer, viewportOnce } from "@/lib/animations"
 
 const features = [
-  { 
-    icon: Zap, 
-    title: "Sub-Second Performance", 
-    description: "Next.js Turbopack, Edge caching, and asset optimization engineered for 99+ Google Lighthouse scores and rapid conversions." 
+  {
+    icon: Zap,
+    title: "Sub-Second Performance",
+    description:
+      "Next.js edge rendering, code-split bundles, and asset optimization engineered for 99+ Lighthouse scores.",
   },
-  { 
-    icon: Code2, 
-    title: "Clean Modular Code", 
-    description: "Strict TypeScript, reusable React components, and maintainable architecture that scales effortlessly without technical debt." 
+  {
+    icon: Code2,
+    title: "Clean Modular Code",
+    description:
+      "Strict TypeScript, reusable React components, and maintainable architecture without technical debt.",
   },
-  { 
-    icon: Cpu, 
-    title: "Intelligent AI Features", 
-    description: "Custom conversational copilots, semantic RAG search, and automated workflows seamlessly integrated into your web product." 
+  {
+    icon: Cpu,
+    title: "Practical AI Features",
+    description:
+      "Custom conversational copilots, semantic RAG search, and automated workflows integrated into your product.",
   },
-  { 
-    icon: ShieldCheck, 
-    title: "Direct Engineering Access", 
-    description: "Collaborate directly with the developers building your software. Fast iteration loops, staging previews, and zero middlemen." 
+  {
+    icon: ShieldCheck,
+    title: "Direct Engineering Access",
+    description:
+      "Collaborate directly with the engineers building your software through weekly staging previews.",
   },
 ]
 
 const standards = [
-  "Strict mobile-first responsive design across all devices",
-  "Semantic HTML & Schema.org structured data for SEO supremacy",
-  "Rate-limited APIs and enterprise security protection",
+  "Mobile-first responsive design across all viewports",
+  "Semantic HTML & Schema.org structured data for SEO",
+  "Rate-limited APIs, CSP headers & bot protection",
   "Automated CI/CD deployment pipelines on Vercel or AWS",
 ]
 
 export function WhyChooseUsSection() {
   return (
-    <section id="why-choose-us" className="py-24 lg:py-32 bg-background relative">
+    <section id="why-choose-us" aria-labelledby="why-choose-us-heading" className="section-deferred py-24 lg:py-28 border-t border-border bg-background">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <motion.div initial="hidden" whileInView="visible" viewport={viewportOnce} variants={sectionHeader} className="text-center mb-16">
-          <motion.span 
-            variants={fadeUp}
-            className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-xs sm:text-sm font-semibold mb-4 border border-primary/20"
-          >
-            Engineering Standards
-          </motion.span>
-          <motion.h2 variants={fadeUp} className="text-3xl sm:text-4xl lg:text-5xl font-extrabold mb-4 tracking-tight">
-            Why Build With <span className="gradient-text">Xyphora AI</span>?
-          </motion.h2>
-          <motion.p variants={fadeUp} className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-            We blend world-class visual design, robust full-stack engineering, and AI capabilities to build websites and web apps that deliver measurable business results.
-          </motion.p>
-        </motion.div>
-
-        <motion.div initial="hidden" whileInView="visible" viewport={viewportOnce} variants={staggerContainer} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {features.map((feature) => (
-            <motion.div 
-              key={feature.title} 
-              variants={cardReveal} 
-              whileHover={{ y: -7, scale: 1.02 }} 
-              className="interactive-card animated-border text-center p-7 rounded-2xl bg-card border border-border hover:border-primary/50 shadow-sm transition-all"
-            >
-              <div className="w-14 h-14 rounded-xl gradient-animated flex items-center justify-center mx-auto mb-5 shadow-md">
-                <feature.icon className="w-7 h-7 text-white" />
-              </div>
-              <h3 className="font-bold text-lg mb-2 text-foreground">{feature.title}</h3>
-              <p className="text-muted-foreground text-sm leading-relaxed">{feature.description}</p>
-            </motion.div>
-          ))}
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
+        <m.div
+          initial="hidden"
+          whileInView="visible"
           viewport={viewportOnce}
-          transition={{ delay: 0.2, duration: 0.5 }}
-          className="animated-border mt-12 grid grid-cols-1 gap-4 rounded-2xl border border-primary/20 bg-muted/40 p-6 md:grid-cols-2 shadow-sm"
+          variants={sectionHeader}
+          className="max-w-2xl mb-14"
         >
-          {standards.map((standard, index) => (
-            <motion.div
-              key={standard}
-              initial={{ opacity: 0, x: -14 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={viewportOnce}
-              transition={{ delay: index * 0.06, duration: 0.35 }}
-              className="flex items-center gap-3 text-sm font-medium text-muted-foreground"
-            >
-              <CheckCircle2 className="h-4 w-4 text-primary shrink-0" />
+          <m.p variants={fadeUp} className="font-mono text-xs font-semibold uppercase tracking-wider text-primary mb-3">
+            Engineering Standards
+          </m.p>
+          <m.h2 id="why-choose-us-heading" variants={fadeUp} className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-[-0.025em] text-foreground">
+            Why build with Xyphora AI.
+          </m.h2>
+          <m.p variants={fadeUp} className="mt-4 text-muted-foreground text-base sm:text-lg leading-relaxed">
+            Disciplined visual design paired with full-stack engineering and measurable performance guarantees.
+          </m.p>
+        </m.div>
+
+        <m.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
+          variants={staggerContainer}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
+        >
+          {features.map((feature) => {
+            const Icon = feature.icon
+            return (
+              <m.article
+                key={feature.title}
+                variants={cardReveal}
+                className="studio-card rounded-2xl border border-border bg-card p-6"
+              >
+                <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                  <Icon className="h-5 w-5" />
+                </div>
+                <h3 className="font-display text-base font-bold text-foreground mb-2">{feature.title}</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">{feature.description}</p>
+              </m.article>
+            )
+          })}
+        </m.div>
+
+        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-3.5 rounded-2xl border border-border bg-card/70 p-6">
+          {standards.map((standard) => (
+            <div key={standard} className="flex items-center gap-2.5 text-sm text-muted-foreground">
+              <Check className="h-4 w-4 text-primary shrink-0" />
               <span>{standard}</span>
-            </motion.div>
+            </div>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   )

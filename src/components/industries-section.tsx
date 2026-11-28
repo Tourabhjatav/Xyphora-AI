@@ -1,19 +1,19 @@
 "use client"
 
 import Link from "next/link"
-import { motion } from "framer-motion"
-import { 
-  ShoppingBag, 
-  Stethoscope, 
-  GraduationCap, 
-  Building2, 
-  UtensilsCrossed, 
-  Plane, 
-  Car, 
-  HeartPulse, 
-  Landmark, 
+import { m } from "framer-motion"
+import {
+  ShoppingBag,
+  Stethoscope,
+  GraduationCap,
+  Building2,
+  UtensilsCrossed,
+  Plane,
+  Car,
+  HeartPulse,
+  Landmark,
   Gamepad2,
-  ArrowRight
+  ArrowUpRight,
 } from "lucide-react"
 import { cardReveal, fadeUp, sectionHeader, staggerContainer, viewportOnce } from "@/lib/animations"
 
@@ -21,155 +21,148 @@ const industries = [
   {
     icon: ShoppingBag,
     title: "E-Commerce & Retail",
-    description: "Custom headless storefronts, smart product recommendation engines, and seamless checkout flows.",
+    description: "Custom headless storefronts, instant product filtering, and frictionless checkout.",
     aiFeature: "Smart Search & RAG Chatbots",
-    webSolution: "Custom Headless Storefront",
+    webSolution: "Headless Storefront",
   },
   {
     icon: Stethoscope,
     title: "Healthcare & Clinics",
-    description: "HIPAA-compliant patient portals, automated appointment scheduling, and patient inquiry assistants.",
-    aiFeature: "Triage & FAQ Chatbots",
-    webSolution: "Secure Patient Dashboard",
+    description: "Secure patient portals, appointment scheduling, and guided inquiry workflows.",
+    aiFeature: "Triage & FAQ Assistants",
+    webSolution: "Patient Portal",
   },
   {
     icon: GraduationCap,
     title: "Education & EdTech",
-    description: "Interactive learning management systems (LMS), student portals, automated grading, and course platforms.",
-    aiFeature: "AI Learning Assistants",
-    webSolution: "Custom LMS & Portals",
+    description: "Interactive learning management systems, student dashboards, and course platforms.",
+    aiFeature: "AI Study Assistants",
+    webSolution: "Custom LMS",
   },
   {
     icon: Building2,
     title: "Real Estate & Housing",
-    description: "High-converting property listing websites, MLS/IDX integrations, interactive maps, and lead qualification.",
+    description: "Property listing portals, MLS/IDX integrations, interactive maps, and lead routing.",
     aiFeature: "Lead Qualification Bot",
-    webSolution: "MLS/IDX Property Portal",
+    webSolution: "MLS/IDX Portal",
   },
   {
     icon: UtensilsCrossed,
-    title: "Hospitality & Restaurants",
-    description: "Online ordering engines, dynamic digital menus, real-time table booking, and delivery integrations.",
-    aiFeature: "Order & Reservation AI",
-    webSolution: "Direct Ordering Web App",
+    title: "Hospitality & Dining",
+    description: "Direct online ordering engines, dynamic digital menus, and table reservations.",
+    aiFeature: "Order & Booking AI",
+    webSolution: "Direct Ordering App",
   },
   {
     icon: Plane,
     title: "Travel & Tourism",
-    description: "Bespoke itinerary planners, tour booking platforms, multi-currency checkouts, and customer portals.",
+    description: "Itinerary planners, multi-currency booking engines, and customer trip portals.",
     aiFeature: "Itinerary Copilot",
-    webSolution: "Booking & Pricing Engine",
+    webSolution: "Booking Engine",
   },
   {
     icon: Car,
     title: "Automotive & Logistics",
-    description: "Vehicle inventory management, interactive finance calculators, and service appointment scheduling.",
-    aiFeature: "Vehicle Finder Assistant",
-    webSolution: "Real-Time Inventory System",
+    description: "Live vehicle inventory systems, finance calculators, and service scheduling.",
+    aiFeature: "Inventory Finder AI",
+    webSolution: "Inventory System",
   },
   {
     icon: HeartPulse,
     title: "Fitness & Wellness",
-    description: "Subscription membership web apps, class booking schedules, workout logging, and client metrics portals.",
-    aiFeature: "Workout & Plan Generator",
-    webSolution: "Member SaaS Dashboard",
+    description: "Subscription member apps, class schedules, and client progress dashboards.",
+    aiFeature: "Plan Generator AI",
+    webSolution: "Member SaaS Portal",
   },
   {
     icon: Landmark,
-    title: "Finance & Professional Services",
-    description: "Ultra-secure client document vaults, loan/mortgage calculators, CRM onboarding, and compliance portals.",
-    aiFeature: "Document Intelligence AI",
-    webSolution: "Encrypted Client Portal",
+    title: "Finance & Legal",
+    description: "Encrypted client document vaults, calculators, and compliance onboarding.",
+    aiFeature: "Document Search AI",
+    webSolution: "Encrypted Vault",
   },
   {
     icon: Gamepad2,
     title: "SaaS & Digital Products",
-    description: "High-converting software landing pages, interactive product documentation, and customer web consoles.",
-    aiFeature: "In-App AI Assistant",
-    webSolution: "SaaS App & Documentation",
+    description: "High-converting product websites, developer docs, and customer web consoles.",
+    aiFeature: "In-App AI Copilot",
+    webSolution: "SaaS Web Console",
   },
 ]
 
 export function IndustriesSection() {
   return (
-    <section id="industries" className="py-24 lg:py-32 bg-muted/30 relative">
+    <section id="industries" aria-labelledby="industries-heading" className="section-deferred py-24 lg:py-28 border-t border-border bg-background">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <motion.div 
-          initial="hidden" 
-          whileInView="visible" 
-          viewport={viewportOnce}
-          variants={sectionHeader}
-          className="text-center mb-16"
-        >
-          <motion.span 
-            variants={fadeUp}
-            className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-xs sm:text-sm font-semibold mb-4 border border-primary/20"
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
+          <m.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportOnce}
+            variants={sectionHeader}
+            className="max-w-2xl"
           >
-            Specialized Domain Solutions
-          </motion.span>
-          <motion.h2 
-            variants={fadeUp}
-            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold mb-4 tracking-tight"
-          >
-            Engineered for <span className="gradient-text">Your Industry</span>
-          </motion.h2>
-          <motion.p 
-            variants={fadeUp}
-            className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto leading-relaxed"
-          >
-            We customize our web architecture, data models, and user flows to solve the specific operational and conversion challenges of your sector.
-          </motion.p>
-        </motion.div>
+            <m.p variants={fadeUp} className="font-mono text-xs font-semibold uppercase tracking-wider text-primary mb-3">
+              Domain Experience
+            </m.p>
+            <m.h2 id="industries-heading" variants={fadeUp} className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-[-0.025em] text-foreground">
+              Engineered for your industry.
+            </m.h2>
+            <m.p variants={fadeUp} className="mt-4 text-muted-foreground text-base sm:text-lg leading-relaxed">
+              We tailor data models, UI workflows, and AI integrations to the operational realities of your sector.
+            </m.p>
+          </m.div>
 
-        <motion.div initial="hidden" whileInView="visible" viewport={viewportOnce} variants={staggerContainer} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
-          {industries.map((industry) => (
-            <motion.div
-              key={industry.title}
-              variants={cardReveal}
-              whileHover={{ y: -7, scale: 1.02 }}
-              className="interactive-card animated-border group p-5 rounded-2xl bg-card border border-border hover:border-primary/50 shadow-sm transition-all"
-            >
-              <div className="w-12 h-12 rounded-xl bg-muted group-hover:bg-primary/10 flex items-center justify-center mb-4 transition-colors">
-                <industry.icon className="w-6 h-6 text-muted-foreground group-hover:text-primary transition-colors" />
-              </div>
-              <h3 className="font-bold text-base mb-2 group-hover:text-primary transition-colors text-foreground">
-                {industry.title}
-              </h3>
-              <p className="text-muted-foreground text-xs leading-relaxed mb-4">
-                {industry.description}
-              </p>
-              <div className="space-y-1.5 pt-3 border-t border-border/50 text-xs">
-                <div>
-                  <span className="text-primary font-semibold">Web:</span>{" "}
-                  <span className="text-muted-foreground font-medium">{industry.webSolution}</span>
-                </div>
-                <div>
-                  <span className="text-cyan-500 font-semibold">AI:</span>{" "}
-                  <span className="text-muted-foreground font-medium">{industry.aiFeature}</span>
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
-
-        <motion.div 
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={viewportOnce}
-          transition={{ delay: 0.3, duration: 0.6 }}
-          className="text-center mt-14"
-        >
-          <p className="text-muted-foreground mb-4 text-sm sm:text-base">
-            Don&apos;t see your specific niche? We architect bespoke web solutions for virtually any industry.
-          </p>
-          <Link 
-            href="/#contact" 
-            className="inline-flex items-center gap-2 text-primary hover:underline font-semibold text-sm sm:text-base"
+          <Link
+            href="/#contact"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline shrink-0"
           >
-            <span>Request a customized project proposal</span>
-            <ArrowRight className="w-4 h-4" />
+            <span>Request a custom proposal</span>
+            <ArrowUpRight className="h-4 w-4" />
           </Link>
-        </motion.div>
+        </div>
+
+        <m.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
+          variants={staggerContainer}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4"
+        >
+          {industries.map((industry) => {
+            const Icon = industry.icon
+            return (
+              <m.article
+                key={industry.title}
+                variants={cardReveal}
+                className="studio-card flex flex-col justify-between rounded-xl border border-border bg-card p-5"
+              >
+                <div>
+                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-muted text-foreground mb-4">
+                    <Icon className="h-4 w-4" />
+                  </div>
+                  <h3 className="font-display text-sm font-bold text-foreground">
+                    {industry.title}
+                  </h3>
+                  <p className="mt-1.5 text-xs text-muted-foreground leading-relaxed">
+                    {industry.description}
+                  </p>
+                </div>
+
+                <div className="mt-4 pt-3 border-t border-border space-y-1 text-[11px]">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-muted-foreground">WEB</span>
+                    <span className="font-medium text-foreground truncate">{industry.webSolution}</span>
+                  </div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-primary">AI</span>
+                    <span className="font-medium text-muted-foreground truncate">{industry.aiFeature}</span>
+                  </div>
+                </div>
+              </m.article>
+            )
+          })}
+        </m.div>
       </div>
     </section>
   )
